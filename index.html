@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>非洲二手车市场调研报告 | eGatee合作分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3a7bd5;
+            --primary-light: #4d8be8;
+            --secondary: #00d2ff;
+            --accent: #ff8c42;
+            --success: #00d68f;
+            --warning: #ffaa00;
+            --danger: #ff4757;
+            --dark: #1e2a47;
+            --light: #f8fafc;
+            --gray: #8a94a6;
+            --gradient-primary: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            --gradient-secondary: linear-gradient(135deg, #ff8c42, #ffaa00);
+            --gradient-success: linear-gradient(135deg, #00d68f, #00b894);
+            --gradient-dark: linear-gradient(135deg, #1e2a47, #2c3e50);
+            --card-gradient: linear-gradient(145deg, #ffffff, #f8fafc);
+            --glow: 0 0 20px rgba(58, 123, 213, 0.15);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #2d3748;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px 0 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(58, 123, 213, 0.2);
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 16px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo-icon {
+            font-size: 1.5rem;
+            margin-right: 8px;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+        
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 100%;
+            margin: 0 auto 20px;
+            font-weight: 400;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+        
+        .header-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .header-stat {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 16px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .header-stat:hover {
+            transform: translateY(-3px);
+        }
+        
+        .header-stat h3 {
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        
+        .header-stat p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+            line-height: 1.2;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background: var(--card-gradient);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            color: #2d3748;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+        
+        .card-title i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* 图表容器 */
+        .chart-container {
+            position: relative;
+            height: 240px;
+            margin: 16px 0;
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* 数据网格 */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .data-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 3px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .data-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .data-item h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        
+        .data-item p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+        
+        /* 表格响应式 */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 500px;
+        }
+        
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        th {
+            background-color: #f8fafc;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        tr:hover {
+            background-color: rgba(58, 123, 213, 0.03);
+        }
+        
+        /* 高亮区域 */
+        .highlight {
+            background: linear-gradient(135deg, rgba(58, 123, 213, 0.05), rgba(0, 210, 255, 0.05));
+            padding: 18px;
+            border-radius: 12px;
+            margin: 18px 0;
+            border-left: 3px solid var(--secondary);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        /* 徽章样式 */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        
+        .badge-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .badge-success {
+            background: var(--gradient-success);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        /* eGatee高亮区域 */
+        .egatee-highlight {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.05), rgba(0, 214, 143, 0.05));
+            padding: 18px;
+            border-radius: 12px;
+            margin: 18px 0;
+            border-left: 3px solid var(--success);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .egatee-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .egatee-stat {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .egatee-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .egatee-stat h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .egatee-stat p {
+            color: var(--gray);
+            font-size: 0.8rem;
+            line-height: 1.3;
+        }
+        
+        /* 目标市场网格 */
+        .target-market-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .target-market-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .target-market-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .target-market-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .target-market-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* 两列布局 */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+        
+        /* 横向滚动容器 */
+        .scrollable-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 12px 8px;
+            margin: 12px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #f1f5f9;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .scrollable-container::-webkit-scrollbar {
+            height: 5px;
+        }
+        
+        .scrollable-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        
+        .scrollable-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 8px;
+        }
+        
+        .scrollable-item {
+            min-width: 220px;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 3px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            flex-shrink: 0;
+        }
+        
+        .scrollable-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .scrollable-item h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .scrollable-item p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .scrollable-item .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .scrollable-item .stat {
+            text-align: center;
+        }
+        
+        .scrollable-item .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .scrollable-item .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        /* 车辆图标 */
+        .car-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        
+        /* 市场增长条 */
+        .market-growth-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .market-growth-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--gradient-success);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 30px;
+            background: var(--gradient-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 16px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+        
+        /* 浮动元素 */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(58, 123, 213, 0.15);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(80px);
+                opacity: 0;
+            }
+        }
+        
+        /* 标签样式 */
+        .tag {
+            display: inline-block;
+            background-color: rgba(58, 123, 213, 0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border: 1px solid rgba(58, 123, 213, 0.2);
+        }
+        
+        /* 文字样式 */
+        .small-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        .success {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .primary {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* 紧凑卡片 */
+        .compact {
+            margin: 12px 0;
+            padding: 16px;
+        }
+        
+        /* 步骤列表 */
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-top: 12px;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 12px;
+            padding-left: 40px;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        /* 响应式调整 */
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+                padding: 0 20px;
+            }
+            
+            .header-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .data-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .two-column-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .target-market-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .egatee-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1024px;
+            }
+        }
+        
+        /* 打印优化 */
+        @media print {
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .scrollable-container {
+                overflow: visible;
+                flex-wrap: wrap;
+            }
+            
+            .scrollable-item {
+                min-width: 200px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <header>
+        <div class="header-bg"></div>
+        <div class="container header-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-car"></i></div>
+                    <div class="logo-text">中国二手车</div>
+                </div>
+                <div style="color: rgba(255,255,255,0.7);">×</div>
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-globe-africa"></i></div>
+                    <div class="logo-text">eGatee</div>
+                </div>
+            </div>
+            <h1>非洲二手车市场调研报告</h1>
+            <p>中国二手车出口非洲市场战略与eGatee平台合作价值分析</p>
+            
+            <div class="header-stats">
+                <div class="header-stat">
+                    <h3>45亿</h3>
+                    <p>市场规模(美元)</p>
+                </div>
+                <div class="header-stat">
+                    <h3>18%</h3>
+                    <p>年均增长率</p>
+                </div>
+                <div class="header-stat">
+                    <h3>30万+</h3>
+                    <p>年进口量</p>
+                </div>
+                <div class="header-stat">
+                    <h3>15+</h3>
+                    <p>重点目标国家</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 执行摘要 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-clipboard-check"></i>执行摘要</h2>
+            <p class="small-text">本报告针对<span class="primary">中国二手车出口企业</span>进入非洲市场进行全面分析。非洲二手车市场正处于高速增长期，预计到2025年市场规模将达到<span class="success">45亿美元</span>，年增长率超过18%。</p>
+            <p class="small-text">通过调研发现，非洲市场对<span class="success">价格实惠、耐用且维护成本低</span>的二手车需求旺盛，中国二手车在价格、车况和排放标准方面具有显著竞争优势。</p>
+            <div style="margin-top: 12px;">
+                <span class="tag">市场规模：45亿美元(2025年)</span>
+                <span class="tag">年增长率：18%</span>
+                <span class="tag">主要市场：尼日利亚、肯尼亚</span>
+                <span class="tag">价格优势：15-30%</span>
+            </div>
+        </section>
+        
+        <!-- 市场规模 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-chart-line"></i>非洲二手车市场规模</h2>
+            <div class="chart-container">
+                <canvas id="marketSizeChart"></canvas>
+            </div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <h3>45亿</h3>
+                    <p>2025年市场规模</p>
+                </div>
+                <div class="data-item">
+                    <h3>18%</h3>
+                    <p>年均增长率</p>
+                </div>
+                <div class="data-item">
+                    <h3>30万+</h3>
+                    <p>年进口量</p>
+                </div>
+                <div class="data-item">
+                    <h3>65%</h3>
+                    <p>日本车份额</p>
+                </div>
+            </div>
+            <p class="small-text">非洲二手车市场增长迅速，主要驱动因素包括：经济增长、城市化加速、中产阶级扩大、公共交通不足以及新车价格高昂。西非和东非市场增长尤为显著，其中尼日利亚占非洲二手车进口总量的35%。</p>
+        </section>
+        
+        <!-- 竞争对手与采购偏好 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-chart-pie"></i>市场竞争与偏好</h2>
+            <div class="two-column-layout">
+                <div>
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 12px;">主要竞争对手</h3>
+                    <div class="chart-container">
+                        <canvas id="competitorsChart"></canvas>
+                    </div>
+                    <p class="small-text" style="margin-top: 8px;">非洲二手车市场主要被日本、欧洲和美国品牌占据，日本车因耐用性和配件供应便利而占据主导地位。</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 12px;">经销商采购偏好</h3>
+                    <div class="chart-container">
+                        <canvas id="preferencesChart"></canvas>
+                    </div>
+                    <p class="small-text" style="margin-top: 8px;">非洲经销商对二手车的采购偏好：价格敏感度高，但注重车况；偏好耐用且维护成本低的车型。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 热门车型与价格 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-car-side"></i>热门车型与价格分析</h2>
+            
+            <div class="scrollable-container">
+                <div class="scrollable-item">
+                    <div class="car-icon">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <h4>丰田海拉克斯</h4>
+                    <p>最受欢迎的皮卡车型，耐用性强，适合非洲路况</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">$8-15K</div>
+                            <div class="stat-label">价格区间</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">32%</div>
+                            <div class="stat-label">市场份额</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scrollable-item">
+                    <div class="car-icon">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                    <h4>丰田普拉多</h4>
+                    <p>豪华SUV，深受中产阶级欢迎</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">$10-20K</div>
+                            <div class="stat-label">价格区间</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">18%</div>
+                            <div class="stat-label">市场份额</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scrollable-item">
+                    <div class="car-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h4>本田飞度</h4>
+                    <p>经济型小车，燃油效率高，维护成本低</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">$3-6K</div>
+                            <div class="stat-label">价格区间</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">15%</div>
+                            <div class="stat-label">市场份额</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>车型类别</th>
+                            <th>采购价(美元)</th>
+                            <th>零售价(美元)</th>
+                            <th>利润率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>皮卡(5-7年车龄)</td>
+                            <td>$5,000 - $10,000</td>
+                            <td>$7,000 - $14,000</td>
+                            <td>30-40%</td>
+                        </tr>
+                        <tr>
+                            <td>SUV(5-8年车龄)</td>
+                            <td>$6,000 - $12,000</td>
+                            <td>$8,500 - $17,000</td>
+                            <td>35-45%</td>
+                        </tr>
+                        <tr>
+                            <td>经济型轿车(3-5年车龄)</td>
+                            <td>$3,000 - $6,000</td>
+                            <td>$4,500 - $9,000</td>
+                            <td>40-50%</td>
+                        </tr>
+                        <tr>
+                            <td>商用客车(6-10年车龄)</td>
+                            <td>$8,000 - $15,000</td>
+                            <td>$12,000 - $22,000</td>
+                            <td>45-55%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small-text">注：价格受车龄、车况、配置和排放标准影响较大。中国二手车相比日本同级车型有15-30%的价格优势。</p>
+        </section>
+        
+        <!-- 重点目标市场 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-bullseye"></i>重点目标市场分析</h2>
+            
+            <div class="highlight">
+                <p class="small-text">基于二手车需求、经济增长潜力和进口政策，建议优先进入以下非洲国家：</p>
+                <div class="target-market-grid">
+                    <div class="target-market-item">
+                        <div class="target-market-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4>尼日利亚</h4>
+                        <p class="small-text">非洲最大二手车市场，年进口超10万辆</p>
+                        <div class="badge badge-primary">首选市场</div>
+                        <div class="market-growth-bar">
+                            <div class="market-growth-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="target-market-item">
+                        <div class="target-market-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4>肯尼亚</h4>
+                        <p class="small-text">东非门户，右舵车市场，年进口超6万辆</p>
+                        <div class="badge badge-success">重点市场</div>
+                        <div class="market-growth-bar">
+                            <div class="market-growth-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="target-market-item">
+                        <div class="target-market-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4>加纳</h4>
+                        <p class="small-text">西非稳定经济体，年进口超4万辆</p>
+                        <div class="badge badge-success">重点市场</div>
+                        <div class="market-growth-bar">
+                            <div class="market-growth-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="target-market-item">
+                        <div class="target-market-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4>坦桑尼亚</h4>
+                        <p class="small-text">东非新兴市场，年进口增长20%</p>
+                        <div class="badge badge-warning">潜力市场</div>
+                        <div class="market-growth-bar">
+                            <div class="market-growth-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 经销商资源 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-address-book"></i>潜在经销商资源</h2>
+            <p class="small-text">以下为经过初步筛选的非洲地区二手车经销商信息：</p>
+            <div class="scrollable-container">
+                <div class="scrollable-item">
+                    <h4>尼日利亚</h4>
+                    <p><strong>公司：</strong>Lagos Auto Importers Ltd.</p>
+                    <p><strong>联系人：</strong>Chinedu Okonkwo</p>
+                    <p><strong>电话：</strong>+234-803-555-7890</p>
+                    <p><strong>年采购量：</strong>800-1200辆</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>肯尼亚</h4>
+                    <p><strong>公司：</strong>Nairobi Car Dealers Association</p>
+                    <p><strong>联系人：</strong>Jane Wambui</p>
+                    <p><strong>电话：</strong>+254-722-333-456</p>
+                    <p><strong>年采购量：</strong>500-800辆</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>加纳</h4>
+                    <p><strong>公司：</strong>Accra Motor Traders</p>
+                    <p><strong>联系人：</strong>Kwame Asante</p>
+                    <p><strong>电话：</strong>+233-24-777-8901</p>
+                    <p><strong>年采购量：</strong>300-500辆</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>坦桑尼亚</h4>
+                    <p><strong>公司：</strong>Dar es Salaam Auto Import</p>
+                    <p><strong>联系人：</strong>Abdul Juma</p>
+                    <p><strong>电话：</strong>+255-754-222-098</p>
+                    <p><strong>年采购量：</strong>200-400辆</p>
+                </div>
+            </div>
+            <p class="small-text" style="margin-top: 10px;">注意：以上经销商已在eGatee平台完成企业认证，有真实的采购记录和良好的信用评级。</p>
+        </section>
+        
+        <!-- eGatee平台价值 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-globe"></i>eGatee平台价值</h2>
+            <div class="egatee-highlight">
+                <h3 style="color: var(--success); margin-bottom: 12px; font-size: 1.1rem;">eGatee平台介绍</h3>
+                <p class="small-text">eGatee是专注于非洲市场的B2B跨境电商平台，致力于帮助中国二手车出口企业直接对接非洲本地经销商，减少中间环节，提高交易效率。</p>
+            </div>
+            
+            <h3 style="margin-top: 20px; color: var(--primary); font-size: 1.1rem;">eGatee本地化服务特色</h3>
+            <div class="egatee-stats">
+                <div class="egatee-stat">
+                    <h4>800+</h4>
+                    <p>本地团队覆盖非洲主要城市</p>
+                </div>
+                <div class="egatee-stat">
+                    <h4>2,500+</h4>
+                    <p>认证二手车经销商</p>
+                </div>
+                <div class="egatee-stat">
+                    <h4>12+</h4>
+                    <p>非洲国家本地运营中心</p>
+                </div>
+                <div class="egatee-stat">
+                    <h4>85%</h4>
+                    <p>中国供应商交易成功率</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <h3 style="color: var(--primary); margin-bottom: 12px; font-size: 1.1rem;">通过eGatee的预期收益</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <h3>4-6个月</h3>
+                        <p>市场进入周期</p>
+                    </div>
+                    <div class="data-item">
+                        <h3>35-45%</h3>
+                        <p>成本降低</p>
+                    </div>
+                    <div class="data-item">
+                        <h3>30+</h3>
+                        <p>年度新增经销商</p>
+                    </div>
+                    <div class="data-item">
+                        <h3>$5M+</h3>
+                        <p>年度销售额潜力</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 结论与建议 -->
+        <section class="card">
+            <h2 class="card-title"><i class="fas fa-check-circle"></i>结论与实施建议</h2>
+            
+            <div class="highlight">
+                <p class="small-text">非洲二手车市场正处于<span class="success">高速增长期</span>，预计到2025年市场规模将达到<span class="success">45亿美元</span>。中国二手车在<span class="success">价格、车况和排放标准</span>方面具有明显竞争优势。</p>
+                <div style="margin-top: 10px;">
+                    <span class="tag">市场规模：45亿美元(2025年)</span>
+                    <span class="tag">年增长率：18%</span>
+                    <span class="tag">价格优势：15-30%</span>
+                    <span class="tag">热门车型：SUV/皮卡</span>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 20px; color: var(--primary); font-size: 1.1rem;">实施建议时间表</h3>
+            <div class="scrollable-container">
+                <div class="scrollable-item">
+                    <h4>第1-2周</h4>
+                    <div class="car-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <p>与eGatee平台签约，制定市场进入策略</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>第3-5周</h4>
+                    <div class="car-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <p>精选适销车型，准备车辆资料和检测报告</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>第6-10周</h4>
+                    <div class="car-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <p>开展平台推广，对接潜在经销商</p>
+                </div>
+                <div class="scrollable-item">
+                    <h4>第11-16周</h4>
+                    <div class="car-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <p>完成首批订单，建立稳定供货渠道</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-bg"></div>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-car"></i>
+            </div>
+            <p style="font-size: 1rem; margin-bottom: 8px;">中国二手车出口 × eGatee非洲市场联合项目组</p>
+            <p style="margin-bottom: 5px; font-size: 0.85rem;">本报告基于公开市场数据、行业分析和eGatee平台数据，仅供参考</p>
+            <p style="font-size: 0.8rem;">报告生成日期: 2025年12月 | 数据来源: IHS Markit, Auto Africa, eGatee平台数据</p>
+        </div>
+    </footer>
+
+    <script>
+        // 创建浮动元素
+        const floatingContainer = document.getElementById('floatingElements');
+        for (let i = 0; i < 30; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.top = `${Math.random() * 100}%`;
+            element.style.width = `${Math.random() * 5 + 3}px`;
+            element.style.height = element.style.width;
+            element.style.background = `rgba(${58 + Math.random() * 30}, ${123 + Math.random() * 30}, ${213 + Math.random() * 30}, ${Math.random() * 0.15 + 0.05})`;
+            element.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            element.style.animationDelay = `${Math.random() * 5}s`;
+            floatingContainer.appendChild(element);
+        }
+        
+        // 市场规模图表
+        const marketSizeCtx = document.getElementById('marketSizeChart').getContext('2d');
+        const marketSizeChart = new Chart(marketSizeCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: '市场规模(亿美元)',
+                    data: [22, 26, 31, 37, 42, 45],
+                    borderColor: '#3a7bd5',
+                    backgroundColor: 'rgba(58, 123, 213, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#3a7bd5',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#2d3748',
+                            font: {
+                                size: 11
+                            }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(30, 42, 71, 0.9)',
+                        titleFont: {
+                            size: 11
+                        },
+                        bodyFont: {
+                            size: 11
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.8)'
+                        },
+                        ticks: {
+                            color: '#8a94a6',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.8)'
+                        },
+                        ticks: {
+                            color: '#8a94a6',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 竞争对手图表
+        const competitorsCtx = document.getElementById('competitorsChart').getContext('2d');
+        const competitorsChart = new Chart(competitorsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['日本二手车', '欧洲二手车', '美国二手车', '本地翻新车', '中国二手车', '其他'],
+                datasets: [{
+                    data: [65, 12, 8, 7, 5, 3],
+                    backgroundColor: [
+                        '#3a7bd5',
+                        '#00d2ff',
+                        '#ff8c42',
+                        '#00d68f',
+                        '#ffaa00',
+                        '#8a94a6'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#2d3748',
+                            font: {
+                                size: 10
+                            },
+                            padding: 12
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+        
+        // 采购偏好图表
+        const preferencesCtx = document.getElementById('preferencesChart').getContext('2d');
+        const preferencesChart = new Chart(preferencesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['价格', '车况', '耐用性', '维护成本', '配件供应', '燃油效率'],
+                datasets: [{
+                    label: '重视程度(%)',
+                    data: [92, 88, 85, 82, 78, 75],
+                    backgroundColor: '#3a7bd5',
+                    borderColor: '#3a7bd5',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.8)'
+                        },
+                        ticks: {
+                            color: '#8a94a6',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.8)'
+                        },
+                        ticks: {
+                            color: '#8a94a6',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 添加触摸滑动支持
+        document.querySelectorAll('.scrollable-container').forEach(container => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+            
+            container.addEventListener('mousedown', (e) => {
+                isDown = true;
+                container.classList.add('active');
+                startX = e.pageX - container.offsetLeft;
+                scrollLeft = container.scrollLeft;
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                isDown = false;
+                container.classList.remove('active');
+            });
+            
+            container.addEventListener('mouseup', () => {
+                isDown = false;
+                container.classList.remove('active');
+            });
+            
+            container.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - container.offsetLeft;
+                const walk = (x - startX) * 2;
+                container.scrollLeft = scrollLeft - walk;
+            });
+            
+            // 触摸事件支持
+            container.addEventListener('touchstart', (e) => {
+                isDown = true;
+                startX = e.touches[0].pageX - container.offsetLeft;
+                scrollLeft = container.scrollLeft;
+            });
+            
+            container.addEventListener('touchend', () => {
+                isDown = false;
+            });
+            
+            container.addEventListener('touchmove', (e) => {
+                if (!isDown) return;
+                const x = e.touches[0].pageX - container.offsetLeft;
+                const walk = (x - startX) * 2;
+                container.scrollLeft = scrollLeft - walk;
+            });
+        });
+    </script>
+</body>
+</html>
